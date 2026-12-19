@@ -1,0 +1,62 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    env_file:
+      - .env.docker
+    ports:
+      - "8000:8000"
+    volumes:
+      - document_data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  document-worker:
+    build: .
+    command: >
+      celery -A app.celery_app:celery_app
+      worker --loglevel=INFO
+      --queues=documents
+      --concurrency=2
+      --hostname=document_worker@%h
+    env_file:
+      - .env.docker
+    volumes:
+      - document_data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  email-worker:
+    build: .
+    command: >
+      celery -A app.celery_app:celery_app
+      worker --loglevel=INFO
+      --queues=emails
+      --concurrency=1
+      --hostname=email_worker@%h
+    env_file:
+      - .env.docker
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  document_data:
