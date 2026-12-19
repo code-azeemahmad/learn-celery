@@ -1,0 +1,33 @@
+2024-CS-63  Muhammad Azeem Ahmad 
+                   2024-CS-108    Abdul Haseeb Ahmad 
+ 
+Dvalin OS - Browser-Hosted x86 Linux Operating System 
+We made Dvalin OS which is a browser-based operating system that runs 
+a Genuine 32-bit x86 Linux guest inside the v86 PC emulator 
+(WebAssembly) presented through an authentic, retro-futuristic, React 
+desktop environment. 
+ 
+Key features: 
+1. Genuine x86 virtual machine WebAssembly  
+2. Real Linux guest (Tiny Core 17.1) 
+3. Three storage desktop lifecycle   
+4. Real-time Linux terminal bridge  
+5. Interactive File Explorer and Wallpaper Engine  
+6. Sandbox web surfing  
+7. Persistent state snapshots  
+8. Interactive OS Laboratory 
+ 
+Tech Stack:  
+  The tech stack includes: 
+● React 
+● TypeScript 
+● Vite 
+● Tailwind CSS 
+● Lucide React 
+● v86 
+● Tiny Code Linux 
+● Linux Kernel 
+● BusyBox 
+● SeaBIOS and VGABIOS 
+● Vitest and JS DOM 
+● IndexedDB 
